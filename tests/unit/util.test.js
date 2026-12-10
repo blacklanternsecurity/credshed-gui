@@ -34,4 +34,11 @@ describe('safe_redirect (post-login target)', () => {
     expect(safe_redirect('//evil.example.net/x', origin)).toBe('/')
     expect(safe_redirect('data:text/html,<script>1</script>', origin)).toBe('/')
   })
+  it('sends same-origin paths that resolve to // to /', () => {
+    expect(safe_redirect('/.//evil.example.net/x', origin)).toBe('/')
+    expect(safe_redirect('/a/..//evil.example.net', origin)).toBe('/')
+    expect(safe_redirect('/%2e//evil.example.net', origin)).toBe('/')
+    expect(safe_redirect('https://credshed.example.com//evil.example.net', origin)).toBe('/')
+    expect(safe_redirect('https://credshed.example.com:443//evil.example.net', origin)).toBe('/')
+  })
 })

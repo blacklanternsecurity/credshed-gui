@@ -6,10 +6,7 @@ A Vue.js frontend for the [credshed api](https://github.com/blacklanternsecurity
 
 ## Deployment
 
-* Install node.js (22.12 or later)
-~~~
-$ apt install npm
-~~~
+* Install node.js 22.13 or later from nodejs.org or nvm (distribution packages tend to be older)
 
 * Clone repo
 ~~~

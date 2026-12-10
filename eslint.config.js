@@ -10,7 +10,7 @@ export default [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: { ...globals.browser, ...globals.node }
+      globals: { ...globals.browser }
     },
     // keep the rule set the vue-cli 4 / eslint 6 setup enforced:
     // these rules are newer than that setup and would only rename components
@@ -19,5 +19,10 @@ export default [
       'vue/multi-word-component-names': 'off',
       'vue/no-reserved-component-names': 'off'
     }
+  },
+  {
+    // Node runs these; the app in src/ runs in the browser
+    files: ['vite.config.js', 'eslint.config.js', 'tests/**'],
+    languageOptions: { globals: { ...globals.node } }
   }
 ]

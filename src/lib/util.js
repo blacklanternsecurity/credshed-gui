@@ -23,7 +23,8 @@ export function human_filesize(size) {
 export function safe_redirect(url, origin=window.location.origin) {
   try {
     var target = new URL(url, origin)
-    if (target.origin === origin) {
+    // a path starting with // is protocol-relative once assigned to location.href
+    if (target.origin === origin && !target.pathname.startsWith('//')) {
       return target.pathname + target.search + target.hash
     }
   } catch (e) {
