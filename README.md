@@ -6,7 +6,7 @@ A Vue.js frontend for the [credshed api](https://github.com/blacklanternsecurity
 
 ## Deployment
 
-* Install node.js
+* Install node.js (22.12 or later)
 ~~~
 $ apt install npm
 ~~~
@@ -21,11 +21,11 @@ $ git clone https://github.com/blacklanternsecurity.com/credshed-gui && cd creds
 $ npm install
 ~~~
 
-* Set credshed API URL in .env
+* Set credshed API URL in .env (`VITE_API_URL`)
 
-* Test app
+* Test app (`npm run dev` forwards `/api` to `CREDSHED_API_PROXY`, default `http://127.0.0.1:8787`; `node tests/mock-api/server.mjs` serves synthetic data there)
 ~~~
-$ npm run serve
+$ npm run dev
 ~~~
 
 * Build for production

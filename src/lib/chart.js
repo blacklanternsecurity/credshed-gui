@@ -1,5 +1,7 @@
-import Chart from 'chart.js'
+import { Chart, registerables } from 'chart.js'
 import { get_pie_green, get_bar_green } from './colors.js'
+
+Chart.register(...registerables)
 
 // Given a JSON object, creates a canvas element
 // and returns the labels and values for the chart
@@ -25,10 +27,9 @@ function prep_chart(json_data, limit=10, canvas_id=null) {
 
 }
 
-export function show_pie(chart_label, json_data, limit=10, canvas_id=null) {
-
-  var [ctx, labels, counts] = prep_chart(json_data, limit, canvas_id)
-  var pie_chart = new Chart(ctx, {
+// Chart.js 4 configuration for the pie chart
+export function pie_config(chart_label, labels, counts) {
+  return {
     type: 'pie',
     data: {
       labels: labels.map(i => [i]),
@@ -39,32 +40,30 @@ export function show_pie(chart_label, json_data, limit=10, canvas_id=null) {
       }]
     },
     options: {
-      title: {
-        display: true,
-        text: chart_label,
-        fontColor: "white",
-        fontSize: 22,
-      },
       responsive: false,
-      legend: {
-        position: 'bottom',
-        align: 'start',
-        labels: {
-          fontColor: "white",
-          fontSize: 18
-        }
+      plugins: {
+        title: {
+          display: true,
+          text: chart_label,
+          color: "white",
+          font: { size: 22 },
+        },
+        legend: {
+          position: 'bottom',
+          align: 'start',
+          labels: {
+            color: "white",
+            font: { size: 18 },
+          }
+        },
       },
     }
-  });
-  return pie_chart
+  }
 }
 
-
-export function show_bar(chart_label, json_data, key_label, value_label, limit=10, canvas_id=null) {
-
-  var [ctx, labels, counts] = prep_chart(json_data, limit, canvas_id);
-
-  var bar_chart = new Chart(ctx, {
+// Chart.js 4 configuration for the bar chart
+export function bar_config(chart_label, labels, counts, key_label, value_label) {
+  return {
     type: 'bar',
     data: {
       labels: labels,
@@ -74,43 +73,60 @@ export function show_bar(chart_label, json_data, key_label, value_label, limit=1
       }]
     },
     options: {
-      title: {
-        display: true,
-        text: chart_label,
-        fontColor: "white",
-        fontSize: 22,
-      },
       responsive: false,
-      legend: {
-        display: false
+      plugins: {
+        title: {
+          display: true,
+          text: chart_label,
+          color: "white",
+          font: { size: 22 },
+        },
+        legend: {
+          display: false
+        },
       },
       scales: {
-        yAxes: [{
-          scaleLabel: {
+        y: {
+          beginAtZero: true,
+          title: {
             display: true,
-            labelString: value_label,
-            fontColor: "white",
-            fontSize: 18,
+            text: value_label,
+            color: "white",
+            font: { size: 18 },
           },
           ticks: {
-            beginAtZero: true,
-            fontColor: "white",
+            color: "white",
           }
-        }],
-        xAxes: [{
-          scaleLabel: {
+        },
+        x: {
+          beginAtZero: true,
+          title: {
             display: true,
-            labelString: key_label,
-            fontColor: "white",
-            fontSize: 18,
+            text: key_label,
+            color: "white",
+            font: { size: 18 },
           },
           ticks: {
-            beginAtZero: true,
-            fontColor: "white",
+            color: "white",
           }
-        }]
+        }
       }
     }
-  });
+  }
+}
+
+export function show_pie(chart_label, json_data, limit=10, canvas_id=null) {
+
+  var [ctx, labels, counts] = prep_chart(json_data, limit, canvas_id)
+  var pie_chart = new Chart(ctx, pie_config(chart_label, labels, counts));
+  return pie_chart
+}
+
+
+export function show_bar(chart_label, json_data, key_label, value_label, limit=10, canvas_id=null) {
+
+  var [ctx, labels, counts] = prep_chart(json_data, limit, canvas_id);
+
+  var bar_chart = new Chart(ctx, bar_config(chart_label, labels, counts, key_label, value_label));
   return bar_chart;
 }
