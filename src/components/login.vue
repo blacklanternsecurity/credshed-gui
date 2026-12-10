@@ -28,6 +28,7 @@
 <script>
 
   import banner from './banner.vue'
+  import { safe_redirect } from '@/lib/util.js'
 
   export default {
     name: 'login',
@@ -65,7 +66,7 @@
               window.localStorage.setItem('access_token', response['data']['access_token']);
               var url = this.urlparams().get('url')
               if (url) {
-                window.location.href = url;
+                window.location.href = safe_redirect(url);
               } else {
                 window.location.href = '/'
               }
